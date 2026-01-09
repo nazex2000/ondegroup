@@ -100,3 +100,15 @@ export interface WorkProcess {
   description?: string;
 }
 
+/**
+ * Serviço detalhado com sub-serviços
+ */
+export interface ServiceDetailed {
+  id: string;
+  title: string;
+  shortDescription: string;
+  fullDescription: string;
+  icon: string;
+  includes?: string[];
+}
+
