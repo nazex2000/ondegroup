@@ -1,11 +1,11 @@
 import Link from "next/link";
 import {
   Building2,
-  Users,
   TrendingUp,
-  Heart,
   FileText,
   Newspaper,
+  Shield,
+  Globe,
   ArrowRight,
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,11 +15,11 @@ import type { Service } from "@/types";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Building2,
-  Users,
   TrendingUp,
-  Heart,
-  FileText,
   Newspaper,
+  FileText,
+  Shield,
+  Globe,
 };
 
 export function ServicesSection() {
@@ -47,7 +47,7 @@ export function ServicesSection() {
           </ScrollAnimate>
         </div>
 
-        {/* Services Grid */}
+        {/* Services Grid - 3x2 */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {SERVICES.map((service, index) => (
             <ServiceCard
