@@ -1,0 +1,253 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* =====================================================
+   AD VALUE - TEMA PERSONALIZADO
+   Azul Institucional + Dourado
+   ===================================================== */
+
+@theme inline {
+  /* Cores do sistema */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  
+  /* Fontes personalizadas */
+  --font-heading: var(--font-manrope);
+  --font-body: var(--font-inter);
+  --font-accent: var(--font-poppins);
+  
+  /* Sidebar (se necessário) */
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  
+  /* Charts */
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  
+  /* UI Components */
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  
+  /* Border radius */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  
+  /* Cores Ad Value - Azul Institucional */
+  --color-advalue-50: #e6f0fa;
+  --color-advalue-100: #cce1f5;
+  --color-advalue-200: #99c3eb;
+  --color-advalue-300: #66a5e0;
+  --color-advalue-400: #3387d6;
+  --color-advalue-500: #1a5f9e;
+  --color-advalue-600: #154d80;
+  --color-advalue-700: #0f3a61;
+  --color-advalue-800: #0a2840;
+  --color-advalue-900: #051420;
+  
+  /* Cores Ad Value - Dourado */
+  --color-gold-50: #fdf8ed;
+  --color-gold-100: #faefd5;
+  --color-gold-200: #f5dfab;
+  --color-gold-300: #e9c76e;
+  --color-gold-400: #d4a853;
+  --color-gold-500: #c9952d;
+  --color-gold-600: #a67a24;
+  --color-gold-700: #7d5c1b;
+  --color-gold-800: #543d12;
+  --color-gold-900: #2a1f09;
+}
+
+:root {
+  --radius: 0.625rem;
+  
+  /* Fundo e texto */
+  --background: #ffffff;
+  --foreground: #0a2840;
+  
+  /* Cards */
+  --card: #ffffff;
+  --card-foreground: #0a2840;
+  
+  /* Popover */
+  --popover: #ffffff;
+  --popover-foreground: #0a2840;
+  
+  /* Primary - Azul Ad Value */
+  --primary: #1a5f9e;
+  --primary-foreground: #ffffff;
+  
+  /* Secondary - Dourado */
+  --secondary: #faefd5;
+  --secondary-foreground: #7d5c1b;
+  
+  /* Muted */
+  --muted: #f3f6f9;
+  --muted-foreground: #5a6a7a;
+  
+  /* Accent - Dourado */
+  --accent: #c9952d;
+  --accent-foreground: #ffffff;
+  
+  /* Destructive */
+  --destructive: #dc2626;
+  
+  /* Border & Input */
+  --border: #e2e8f0;
+  --input: #e2e8f0;
+  --ring: #1a5f9e;
+  
+  /* Charts - Paleta Ad Value */
+  --chart-1: #1a5f9e;
+  --chart-2: #c9952d;
+  --chart-3: #154d80;
+  --chart-4: #d4a853;
+  --chart-5: #0f3a61;
+  
+  /* Sidebar */
+  --sidebar: #0a2840;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #1a5f9e;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #154d80;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #154d80;
+  --sidebar-ring: #c9952d;
+}
+
+.dark {
+  --background: #0a2840;
+  --foreground: #f3f6f9;
+  
+  --card: #0f3a61;
+  --card-foreground: #f3f6f9;
+  
+  --popover: #0f3a61;
+  --popover-foreground: #f3f6f9;
+  
+  --primary: #3387d6;
+  --primary-foreground: #ffffff;
+  
+  --secondary: #154d80;
+  --secondary-foreground: #f3f6f9;
+  
+  --muted: #154d80;
+  --muted-foreground: #99c3eb;
+  
+  --accent: #d4a853;
+  --accent-foreground: #0a2840;
+  
+  --destructive: #ef4444;
+  
+  --border: #154d80;
+  --input: #154d80;
+  --ring: #3387d6;
+  
+  --chart-1: #3387d6;
+  --chart-2: #d4a853;
+  --chart-3: #66a5e0;
+  --chart-4: #e9c76e;
+  --chart-5: #99c3eb;
+  
+  --sidebar: #051420;
+  --sidebar-foreground: #f3f6f9;
+  --sidebar-primary: #3387d6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #0f3a61;
+  --sidebar-accent-foreground: #f3f6f9;
+  --sidebar-border: #0f3a61;
+  --sidebar-ring: #d4a853;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold tracking-tight;
+  }
+}
+
+/* Utilitários personalizados */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .gradient-text {
+    @apply bg-gradient-to-r from-advalue-600 to-advalue-400 bg-clip-text text-transparent;
+  }
+  
+  .gradient-gold {
+    @apply bg-gradient-to-r from-gold-500 to-gold-400 bg-clip-text text-transparent;
+  }
+}
+
+/* Animações personalizadas */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+.animation-delay-100 { animation-delay: 100ms; }
+.animation-delay-200 { animation-delay: 200ms; }
+.animation-delay-300 { animation-delay: 300ms; }
+.animation-delay-400 { animation-delay: 400ms; }
+.animation-delay-500 { animation-delay: 500ms; }
