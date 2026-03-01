@@ -42,10 +42,15 @@ npm install
 
 ### 2. Environment variables
 
-Create a `.env.local` file in the project root:
+Create a `.env` file in the project root (copy from `.env.example`):
+
+```bash
+cp .env.example .env
+```
+
+Fill in the values. All configuration is read from `.env` (local dev and Docker). Example:
 
 ```env
-# Required for the contact page map
 NEXT_PUBLIC_MAPBOX_TOKEN=pk.your_mapbox_public_token
 ```
 
@@ -64,6 +69,32 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ```bash
 npm run build
 npm run start
+```
+
+---
+
+## Docker
+
+The app runs in Docker using the same `.env` file for variables (build and runtime).
+
+**Prerequisites:** `.env` in the project root (see [Environment variables](#2-environment-variables)).
+
+```bash
+# Build and run
+docker compose up --build
+
+# Detached
+docker compose up -d --build
+```
+
+- **Build:** `NEXT_PUBLIC_*` from `.env` are passed as build args so they are inlined in the client bundle.
+- **Runtime:** All variables from `.env` are loaded into the container via `env_file`.
+- App is available at [http://localhost:3000](http://localhost:3000).
+
+To rebuild after changing `.env` or code:
+
+```bash
+docker compose up --build
 ```
 
 ---
