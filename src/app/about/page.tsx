@@ -10,13 +10,13 @@ import {
 } from "@/components/sections/about";
 
 export const metadata: Metadata = {
-  title: "Sobre Nós",
+  title: "About Us",
   description:
-    "Conheça a Ad Value Comunicação Estratégica. Uma equipa especializada em comunicação institucional, imagem e marketing estratégico em Moçambique.",
+    "Meet Onde Group. Engineering-first teams, delivery-focused. We build software that scales.",
   openGraph: {
-    title: "Sobre Nós | Ad Value",
+    title: "About Us | Onde Group",
     description:
-      "Conheça a Ad Value Comunicação Estratégica. Uma equipa especializada em comunicação institucional, imagem e marketing estratégico.",
+      "Meet Onde Group. Engineering-first teams, delivery-focused. We build software that scales.",
   },
 };
 

@@ -4,8 +4,8 @@
 @custom-variant dark (&:is(.dark *));
 
 /* =====================================================
-   AD VALUE - TEMA PERSONALIZADO
-   Azul Institucional + Dourado
+   ONDE GROUP - TEMA
+   (Legacy: Ad Value azul/dourado mantido em variáveis)
    ===================================================== */
 
 @theme inline {
@@ -17,6 +17,14 @@
   --font-heading: var(--font-manrope);
   --font-body: var(--font-inter);
   --font-accent: var(--font-poppins);
+  --font-hero: var(--font-space-grotesk);
+  
+  /* Onde Group Hero */
+  --color-onde-bg: #0D1117;
+  --color-onde-accent: #6366f1;
+  --color-onde-accent-light: #818cf8;
+  --color-onde-glow: rgba(99, 102, 241, 0.4);
+  --color-onde-muted: rgba(255, 255, 255, 0.7);
   
   /* Sidebar (se necessário) */
   --color-sidebar-ring: var(--sidebar-ring);
@@ -62,7 +70,7 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
   
-  /* Cores Ad Value - Azul Institucional */
+  /* Cores legacy - Azul Institucional */
   --color-advalue-50: #e6f0fa;
   --color-advalue-100: #cce1f5;
   --color-advalue-200: #99c3eb;
@@ -74,7 +82,7 @@
   --color-advalue-800: #0a2840;
   --color-advalue-900: #051420;
   
-  /* Cores Ad Value - Dourado */
+  /* Cores legacy - Dourado */
   --color-gold-50: #fdf8ed;
   --color-gold-100: #faefd5;
   --color-gold-200: #f5dfab;
@@ -102,7 +110,7 @@
   --popover: #ffffff;
   --popover-foreground: #0a2840;
   
-  /* Primary - Azul Ad Value */
+  /* Primary - legacy */
   --primary: #1a5f9e;
   --primary-foreground: #ffffff;
   
@@ -126,7 +134,7 @@
   --input: #e2e8f0;
   --ring: #1a5f9e;
   
-  /* Charts - Paleta Ad Value */
+  /* Charts - paleta legacy */
   --chart-1: #1a5f9e;
   --chart-2: #c9952d;
   --chart-3: #154d80;
@@ -251,3 +259,87 @@
 .animation-delay-300 { animation-delay: 300ms; }
 .animation-delay-400 { animation-delay: 400ms; }
 .animation-delay-500 { animation-delay: 500ms; }
+
+/* Onde Group Hero - gradient button */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Onde Group Hero - névoa animada (fog drift), intensidade suave */
+@keyframes hero-fog-drift-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.5; }
+  33% { transform: translate(12%, -8%) scale(1.06); opacity: 0.6; }
+  66% { transform: translate(-8%, 10%) scale(0.97); opacity: 0.45; }
+}
+@keyframes hero-fog-drift-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+  50% { transform: translate(-14%, -10%) scale(1.08); opacity: 0.58; }
+}
+@keyframes hero-fog-drift-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.4; }
+  25% { transform: translate(10%, 12%) scale(1.04); opacity: 0.55; }
+  75% { transform: translate(-10%, -6%) scale(0.96); opacity: 0.48; }
+}
+@keyframes hero-fog-drift-4 {
+  0%, 100% { transform: translate(0, 0); opacity: 0.38; }
+  50% { transform: translate(8%, -14%); opacity: 0.52; }
+}
+
+.hero-fog-anim-1 { animation: hero-fog-drift-1 28s ease-in-out infinite; }
+.hero-fog-anim-2 { animation: hero-fog-drift-2 32s ease-in-out infinite; }
+.hero-fog-anim-3 { animation: hero-fog-drift-3 26s ease-in-out infinite; }
+.hero-fog-anim-4 { animation: hero-fog-drift-4 30s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-fog-anim-1, .hero-fog-anim-2, .hero-fog-anim-3, .hero-fog-anim-4 { animation: none !important; }
+}
+
+/* Who We Are — orbs animados (float + pulse + glow) */
+@keyframes who-orb-float-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(4%, -5%) scale(1.03); }
+  50% { transform: translate(-3%, 4%) scale(0.98); }
+  75% { transform: translate(5%, 2%) scale(1.02); }
+}
+@keyframes who-orb-float-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-6%, 3%) scale(1.04); }
+  66% { transform: translate(3%, -4%) scale(0.97); }
+}
+@keyframes who-orb-float-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5%, 5%) scale(1.05); }
+}
+@keyframes who-orb-pulse {
+  0%, 100% { opacity: 0.9; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.15); }
+}
+@keyframes who-orb-glow {
+  0%, 100% { box-shadow: 0 0 60px rgba(99,102,241,0.25), inset 0 0 40px rgba(255,255,255,0.05); }
+  50% { box-shadow: 0 0 90px rgba(99,102,241,0.4), 0 0 120px rgba(129,140,248,0.15), inset 0 0 50px rgba(255,255,255,0.08); }
+}
+@keyframes who-orb-small-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+@keyframes who-orb-ring {
+  0%, 100% { transform: translate(-50%, -50%) rotate(0deg); opacity: 0.4; }
+  50% { transform: translate(-50%, -50%) rotate(180deg); opacity: 0.7; }
+}
+
+.who-orb-float-1 { animation: who-orb-float-1 12s ease-in-out infinite; }
+.who-orb-float-2 { animation: who-orb-float-2 10s ease-in-out infinite 0.5s; }
+.who-orb-float-3 { animation: who-orb-float-3 14s ease-in-out infinite 1s; }
+.who-orb-pulse { animation: who-orb-pulse 5s ease-in-out infinite; }
+.who-orb-glow { animation: who-orb-glow 6s ease-in-out infinite; }
+.who-orb-small-pulse { animation: who-orb-small-pulse 3s ease-in-out infinite; }
+.who-orb-small-pulse-2 { animation: who-orb-small-pulse 3.5s ease-in-out infinite 0.8s; }
+.who-orb-small-pulse-3 { animation: who-orb-small-pulse 2.8s ease-in-out infinite 1.2s; }
+.who-orb-ring { animation: who-orb-ring 20s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .who-orb-float-1, .who-orb-float-2, .who-orb-float-3,
+  .who-orb-pulse, .who-orb-glow, .who-orb-small-pulse,
+  .who-orb-small-pulse-2, .who-orb-small-pulse-3, .who-orb-ring { animation: none !important; }
+}

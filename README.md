@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Onde Group — Website
+
+Corporate website for **Onde Group**: intelligent software ecosystems built for growth. Built with Next.js, React 19, and Tailwind CSS.
+
+---
+
+## Overview
+
+This repository contains the public-facing website for Onde Group. It showcases the company’s solutions (enterprise platforms, custom software, cloud & infrastructure, API & integrations, security & compliance, performance & optimization), team, and contact information. The design system uses a dark theme (`#0D1117`), indigo accents, and Space Grotesk for headings.
+
+---
+
+## Tech Stack
+
+| Category    | Stack |
+|------------|--------|
+| Framework  | [Next.js](https://nextjs.org) 16 (App Router) |
+| UI         | React 19, [Tailwind CSS](https://tailwindcss.com) 4 |
+| Animation  | [Framer Motion](https://www.framer.com/motion/) |
+| Forms      | [React Hook Form](https://react-hook-form.com), [Zod](https://zod.dev) |
+| Maps       | [Mapbox GL JS](https://docs.mapbox.com/mapbox-gl-js/) |
+| Fonts      | Space Grotesk, Inter (Next.js font optimization) |
+
+---
+
+## Prerequisites
+
+- **Node.js** 18+ (recommended: 20+)
+- **npm** (or yarn / pnpm)
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone and install
+
+```bash
+git clone <repository-url>
+cd advalue   # or your project folder name
+npm install
+```
+
+### 2. Environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+# Required for the contact page map
+NEXT_PUBLIC_MAPBOX_TOKEN=pk.your_mapbox_public_token
+```
+
+Get a public token from [Mapbox](https://account.mapbox.com/access-tokens/). If the token is missing, the contact map shows a fallback message.
+
+### 3. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Build for production
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command         | Description |
+|-----------------|-------------|
+| `npm run dev`   | Start the development server (hot reload) |
+| `npm run build` | Build for production |
+| `npm run start` | Serve the production build |
+| `npm run lint`  | Run ESLint |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Project Structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+src/
+├── app/                    # Next.js App Router (routes, layout, global styles)
+├── components/
+│   ├── layout/             # Header, Footer, NavMegaMenu
+│   ├── sections/           # Page sections (hero, about, services, contact, legal)
+│   └── ui/                 # Shared UI (Button, Input, Form, etc.)
+├── lib/
+│   └── constants.ts        # Copy, config, and content
+├── types/                   # TypeScript types
+└── assets/                  # Images and static assets
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Content and copy are centralised in `src/lib/constants.ts` for easier updates.
+
+---
+
+## License & Contact
+
+Proprietary — Onde Group. For questions about the project, use the contact details on the website.

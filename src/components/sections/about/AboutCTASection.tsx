@@ -1,55 +1,58 @@
+"use client";
+
 import Link from "next/link";
-import { ArrowRight, MessageSquare } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollAnimate } from "@/components/ui/scroll-animate";
 import { ABOUT_CTA } from "@/lib/constants";
 
 export function AboutCTASection() {
   return (
-    <section className="relative py-20 md:py-28 overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-advalue-900 via-advalue-800 to-advalue-900" />
-
-      {/* Pattern Overlay */}
+    <section className="relative py-24 md:py-32 overflow-hidden bg-[#0D1117]">
+      {/* Gradient orbs */}
       <div
-        className="absolute inset-0 opacity-[0.03]"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vmax] h-[50vmax] rounded-full blur-[100px] opacity-20 pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(99,102,241,0.5) 0%, transparent 60%)" }}
+      />
+      <div
+        className="absolute top-0 right-0 w-80 h-80 rounded-full blur-[80px] opacity-15 pointer-events-none"
+        style={{ background: "radial-gradient(circle, rgba(129,140,248,0.5) 0%, transparent 70%)" }}
+      />
+
+      {/* Grid */}
+      <div
+        className="absolute inset-0 opacity-[0.05] pointer-events-none"
         style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
+          backgroundImage: `
+            linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)
+          `,
+          backgroundSize: "40px 40px",
         }}
       />
 
-      {/* Decorative Elements */}
-      <div className="absolute top-0 right-1/4 w-64 h-64 bg-gold-500/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-advalue-500/10 rounded-full blur-3xl" />
-
-      {/* Content */}
       <div className="relative container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center">
-          <ScrollAnimate variant="zoom-in">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-gold-500/20 rounded-2xl mb-8">
-              <MessageSquare className="w-8 h-8 text-gold-400" />
-            </div>
-          </ScrollAnimate>
-
-          <ScrollAnimate variant="fade-up" delay={100}>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-white mb-6">
+          <ScrollAnimate variant="fade-up">
+            <h2
+              className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-6 tracking-tight"
+              style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+            >
               {ABOUT_CTA.title}
             </h2>
           </ScrollAnimate>
-
-          <ScrollAnimate variant="fade-up" delay={200}>
-            <p className="text-lg md:text-xl text-white/70 mb-10 max-w-2xl mx-auto">
+          <ScrollAnimate variant="fade-up" delay={100}>
+            <p className="text-lg md:text-xl text-white/70 mb-10 max-w-2xl mx-auto leading-relaxed">
               {ABOUT_CTA.text}
             </p>
           </ScrollAnimate>
-
-          <ScrollAnimate variant="fade-up" delay={300}>
+          <ScrollAnimate variant="fade-up" delay={200}>
             <Button
               asChild
               size="lg"
-              className="bg-gold-500 hover:bg-gold-600 text-white group"
+              className="bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/25 border-0 group"
             >
-              <Link href="/agendar">
+              <Link href={ABOUT_CTA.href}>
                 {ABOUT_CTA.button}
                 <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
@@ -60,4 +63,3 @@ export function AboutCTASection() {
     </section>
   );
 }
-

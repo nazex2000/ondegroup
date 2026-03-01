@@ -1,71 +1,85 @@
-import { Target, Eye, Heart, CheckCircle } from "lucide-react";
+"use client";
+
+import { Target, Eye, Zap, Check } from "lucide-react";
 import { ScrollAnimate } from "@/components/ui/scroll-animate";
 import { MISSION_VISION_VALUES } from "@/lib/constants";
 
 export function MissionVisionValuesSection() {
+  const { mission, vision, values } = MISSION_VISION_VALUES;
+
   return (
-    <section className="py-20 md:py-28 bg-advalue-50/50">
+    <section id="mission-vision" className="py-24 md:py-32 bg-[#0D1117] text-white scroll-mt-24">
       <div className="container mx-auto px-4">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="max-w-3xl mb-16 md:mb-20">
           <ScrollAnimate variant="fade-up">
-            <span className="inline-block text-sm font-semibold text-gold-600 uppercase tracking-wider mb-4">
-              O Que Nos Define
+            <span
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400"
+              style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+            >
+              {MISSION_VISION_VALUES.eyebrow}
             </span>
           </ScrollAnimate>
-          <ScrollAnimate variant="fade-up" delay={100}>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-advalue-800">
-              Missão, Visão e Valores
+          <ScrollAnimate variant="fade-up" delay={80}>
+            <h2
+              className="text-3xl md:text-4xl lg:text-5xl font-bold text-white mt-3 tracking-tight"
+              style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+            >
+              Mission, vision & values
             </h2>
           </ScrollAnimate>
         </div>
 
-        {/* Cards Grid */}
-        <div className="grid md:grid-cols-3 gap-8">
-          {/* Mission Card */}
+        <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
           <ScrollAnimate variant="fade-up" delay={100}>
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-border/50 h-full">
-              <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-advalue-100 to-advalue-200 flex items-center justify-center mb-6">
-                <Target className="w-7 h-7 text-advalue-600" />
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 lg:p-8 h-full hover:border-indigo-500/30 hover:bg-white/[0.06] transition-colors duration-300">
+              <div className="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center mb-5 text-indigo-400">
+                <Target className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-heading font-bold text-advalue-800 mb-4">
-                {MISSION_VISION_VALUES.mission.title}
+              <h3
+                className="text-lg font-bold text-white mb-3"
+                style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+              >
+                {mission.title}
               </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {MISSION_VISION_VALUES.mission.text}
+              <p className="text-sm text-white/70 leading-relaxed">
+                {mission.text}
               </p>
             </div>
           </ScrollAnimate>
 
-          {/* Vision Card */}
           <ScrollAnimate variant="fade-up" delay={200}>
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-border/50 h-full">
-              <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-gold-100 to-gold-200 flex items-center justify-center mb-6">
-                <Eye className="w-7 h-7 text-gold-600" />
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 lg:p-8 h-full hover:border-indigo-500/30 hover:bg-white/[0.06] transition-colors duration-300">
+              <div className="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center mb-5 text-indigo-400">
+                <Eye className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-heading font-bold text-advalue-800 mb-4">
-                {MISSION_VISION_VALUES.vision.title}
+              <h3
+                className="text-lg font-bold text-white mb-3"
+                style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+              >
+                {vision.title}
               </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                {MISSION_VISION_VALUES.vision.text}
+              <p className="text-sm text-white/70 leading-relaxed">
+                {vision.text}
               </p>
             </div>
           </ScrollAnimate>
 
-          {/* Values Card */}
           <ScrollAnimate variant="fade-up" delay={300}>
-            <div className="bg-white rounded-2xl p-8 shadow-sm border border-border/50 h-full">
-              <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-advalue-100 to-advalue-200 flex items-center justify-center mb-6">
-                <Heart className="w-7 h-7 text-advalue-600" />
+            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 lg:p-8 h-full hover:border-indigo-500/30 hover:bg-white/[0.06] transition-colors duration-300">
+              <div className="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center mb-5 text-indigo-400">
+                <Zap className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-heading font-bold text-advalue-800 mb-4">
-                {MISSION_VISION_VALUES.values.title}
+              <h3
+                className="text-lg font-bold text-white mb-3"
+                style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+              >
+                {values.title}
               </h3>
-              <ul className="space-y-3">
-                {MISSION_VISION_VALUES.values.items.map((value, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <CheckCircle className="w-5 h-5 text-gold-500 shrink-0 mt-0.5" />
-                    <span className="text-muted-foreground">{value}</span>
+              <ul className="space-y-2.5">
+                {values.items.map((item, index) => (
+                  <li key={index} className="flex items-start gap-2.5 text-sm text-white/70">
+                    <Check className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+                    <span>{item}</span>
                   </li>
                 ))}
               </ul>
@@ -76,4 +90,3 @@ export function MissionVisionValuesSection() {
     </section>
   );
 }
-

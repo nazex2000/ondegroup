@@ -41,6 +41,8 @@ export interface NavItem {
   label: string;
   href: string;
   children?: NavItem[];
+  /** Key for mega-menu content: 'about' | 'solutions' */
+  dropdown?: "about" | "solutions";
 }
 
 /**

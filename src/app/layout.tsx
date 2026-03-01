@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Manrope, Inter, Poppins } from "next/font/google";
+import { Manrope, Inter, Poppins, Space_Grotesk } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
@@ -24,30 +24,38 @@ const poppins = Poppins({
   display: "swap",
 });
 
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "Ad Value | Comunicação Estratégica",
-    template: "%s | Ad Value",
+    default: "Onde Group | Intelligent Software Ecosystems",
+    template: "%s | Onde Group",
   },
   description:
-    "Das ideias aos resultados. Comunicação estratégica, criativa e orientada a impacto. Planeamos, criamos e implementamos acções de comunicação e marketing institucional com rigor.",
+    "Intelligent software ecosystems built for growth. From enterprise platforms to custom software, we architect systems that scale.",
   keywords: [
-    "comunicação estratégica",
-    "marketing institucional",
-    "assessoria de imprensa",
+    "software",
+    "engineering",
+    "platforms",
     "Moçambique",
     "Maputo",
-    "produção de conteúdos",
-    "relações públicas",
+    "Onde Group",
+    "custom software",
+    "enterprise",
   ],
-  authors: [{ name: "Ad Value Comunicação Estratégica" }],
+  authors: [{ name: "Onde Group" }],
   openGraph: {
     type: "website",
-    locale: "pt_PT",
-    siteName: "Ad Value",
-    title: "Ad Value | Comunicação Estratégica",
+    locale: "en_US",
+    siteName: "Onde Group",
+    title: "Onde Group | Intelligent Software Ecosystems",
     description:
-      "Das ideias aos resultados. Comunicação estratégica, criativa e orientada a impacto.",
+      "Intelligent software ecosystems built for growth. From enterprise platforms to custom software.",
   },
 };
 
@@ -57,9 +65,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${manrope.variable} ${inter.variable} ${poppins.variable} font-body antialiased`}
+        className={`${manrope.variable} ${inter.variable} ${poppins.variable} ${spaceGrotesk.variable} font-body antialiased`}
       >
         {children}
         <Toaster position="top-right" richColors />

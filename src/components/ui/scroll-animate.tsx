@@ -12,6 +12,8 @@ type AnimationVariant =
   | "zoom-in"
   | "zoom-out";
 
+type ScrollAnimateAs = "div" | "section" | "article" | "span" | "header" | "footer" | "main" | "aside";
+
 interface ScrollAnimateProps {
   children: React.ReactNode;
   className?: string;
@@ -19,7 +21,7 @@ interface ScrollAnimateProps {
   delay?: number;
   duration?: number;
   threshold?: number;
-  as?: keyof JSX.IntrinsicElements;
+  as?: ScrollAnimateAs;
 }
 
 const variantClasses: Record<AnimationVariant, { initial: string; animate: string }> = {
@@ -62,12 +64,12 @@ export function ScrollAnimate({
   threshold = 0.1,
   as: Component = "div",
 }: ScrollAnimateProps) {
-  const { ref, isVisible } = useScrollAnimation<HTMLDivElement>({ threshold });
+  const { ref, isVisible } = useScrollAnimation<HTMLElement>({ threshold });
   const { initial, animate } = variantClasses[variant];
 
   return (
     <Component
-      ref={ref}
+      ref={ref as React.Ref<HTMLDivElement>}
       className={cn(
         "transition-all ease-out",
         isVisible ? animate : initial,

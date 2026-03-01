@@ -10,7 +10,7 @@ import {
 } from "@/components/sections/services";
 
 export const metadata: Metadata = {
-  title: "Serviços | Ad Value",
+  title: "Solutions | Onde Group",
   description:
     "Serviços de comunicação estratégica orientados a resultados. Soluções integradas de comunicação, marketing institucional e gestão de reputação.",
 };

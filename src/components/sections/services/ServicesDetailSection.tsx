@@ -2,61 +2,68 @@
 
 import Image, { StaticImageData } from "next/image";
 import {
-  Building2,
-  TrendingUp,
-  FileText,
-  Newspaper,
+  Layers,
+  Code2,
+  Cloud,
+  Database,
   Shield,
-  Globe,
+  Zap,
   Check,
 } from "lucide-react";
 import { ALL_SERVICES } from "@/lib/constants";
 import { ScrollAnimate } from "@/components/ui/scroll-animate";
-import { cn } from "@/lib/utils";
-
-// Import images
-import serviceComunicacao from "@/assets/images/service-comunicacao.avif";
-import serviceMarketingSocial from "@/assets/images/service-marketing-social.webp";
-import serviceGestaoCrise from "@/assets/images/service-gestao-crise.jpg";
-import serviceAudiovisuais from "@/assets/images/service-audiovisuais.jpg";
+import service1 from "@/assets/images/service1.png";
+import service2 from "@/assets/images/service2.jpg";
+import service3 from "@/assets/images/service3.jpg";
+import service4 from "@/assets/images/service4.jpg";
+import service5 from "@/assets/images/service5.png";
+import service6 from "@/assets/images/service6.png";
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
-  Building2,
-  TrendingUp,
-  Newspaper,
-  FileText,
+  Layers,
+  Code2,
+  Cloud,
+  Database,
   Shield,
-  Globe,
+  Zap,
 };
 
-// Map service IDs to their images (only some services have images)
 const serviceImages: Record<string, StaticImageData> = {
-  "comunicacao-institucional": serviceComunicacao,
-  "marketing-institucional": serviceMarketingSocial,
-  "gestao-crise": serviceGestaoCrise,
-  "marketing-digital": serviceAudiovisuais,
+  "enterprise-platforms": service1,
+  "custom-software": service2,
+  "cloud-infrastructure": service3,
+  "api-integrations": service4,
+  "security-compliance": service5,
+  "performance-optimization": service6,
 };
 
 export function ServicesDetailSection() {
   return (
-    <section className="py-16 md:py-24 bg-white">
+    <section className="py-20 md:py-28 bg-slate-50">
       <div className="container mx-auto px-4">
-        {/* Section Header */}
         <ScrollAnimate variant="fade-up">
-          <div className="text-center mb-16 md:mb-20">
-            <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-4">
-              Conheça cada serviço em detalhe
+          <div className="max-w-3xl mb-16 md:mb-20">
+            <span
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600"
+              style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+            >
+              Deep dive
+            </span>
+            <h2
+              className="text-3xl md:text-4xl font-bold text-gray-900 mt-3 tracking-tight"
+              style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+            >
+              Service details
             </h2>
-            <div className="w-16 h-1 bg-gradient-to-r from-gold-400 to-gold-500 mx-auto rounded-full" />
           </div>
         </ScrollAnimate>
 
-        {/* Services List */}
-        <div className="space-y-16 md:space-y-24">
+        <div className="space-y-20 md:space-y-28">
           {ALL_SERVICES.map((service, index) => {
-            const IconComponent = iconMap[service.icon] || Building2;
+            const IconComponent = iconMap[service.icon] ?? Layers;
             const isEven = index % 2 === 0;
             const serviceImage = serviceImages[service.id];
+            const hasImage = Boolean(serviceImage);
 
             return (
               <article
@@ -64,48 +71,60 @@ export function ServicesDetailSection() {
                 id={service.id}
                 className="scroll-mt-32"
               >
-                <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+                <div
+                  className={
+                    hasImage
+                      ? "grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12 items-center"
+                      : ""
+                  }
+                >
                   {/* Content */}
                   <div
-                    className={cn(
-                      "lg:col-span-3",
-                      !isEven && "lg:order-2"
-                    )}
+                    className={
+                      hasImage
+                        ? `lg:col-span-3 ${!isEven ? "lg:order-2" : ""}`
+                        : "max-w-3xl"
+                    }
                   >
                     <ScrollAnimate variant={isEven ? "fade-right" : "fade-left"}>
-                      {/* Service number */}
                       <div className="flex items-center gap-4 mb-4">
-                        <span className="text-5xl md:text-6xl font-heading font-bold text-gray-100">
+                        <span
+                          className="text-5xl md:text-6xl font-bold text-gray-200 select-none"
+                          style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+                        >
                           {String(index + 1).padStart(2, "0")}
                         </span>
-                        <div className="w-10 h-10 rounded-lg bg-gold-50 flex items-center justify-center">
-                          <IconComponent className="h-5 w-5 text-gold-600" />
+                        <div className="w-11 h-11 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-600">
+                          <IconComponent className="h-5 w-5" />
                         </div>
                       </div>
 
-                      {/* Title */}
-                      <h3 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-4">
+                      <h3
+                        className="text-xl md:text-2xl font-bold text-gray-900 mb-4"
+                        style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+                      >
                         {service.title}
                       </h3>
 
-                      {/* Description */}
-                      <p className="text-muted-foreground leading-relaxed mb-6">
+                      <p className="text-gray-600 leading-relaxed mb-6">
                         {service.fullDescription}
                       </p>
 
-                      {/* Includes list */}
                       {service.includes && service.includes.length > 0 && (
                         <div>
-                          <h4 className="text-sm font-semibold text-foreground uppercase tracking-wide mb-3">
-                            Inclui
+                          <h4
+                            className="text-xs font-semibold uppercase tracking-[0.15em] text-gray-500 mb-3"
+                            style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+                          >
+                            Includes
                           </h4>
                           <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             {service.includes.map((item, idx) => (
                               <li
                                 key={idx}
-                                className="flex items-center gap-2 text-sm text-muted-foreground"
+                                className="flex items-center gap-2 text-sm text-gray-600"
                               >
-                                <Check className="h-4 w-4 text-gold-500 flex-shrink-0" />
+                                <Check className="h-4 w-4 text-indigo-500 flex-shrink-0" />
                                 <span>{item}</span>
                               </li>
                             ))}
@@ -115,33 +134,28 @@ export function ServicesDetailSection() {
                     </ScrollAnimate>
                   </div>
 
-                  {/* Image */}
-                  {serviceImage && (
+                  {/* Image — 4:3 aspect, dimensioned for sidebar */}
+                  {hasImage && (
                     <div
-                      className={cn(
-                        "lg:col-span-2 hidden lg:block",
-                        !isEven && "lg:order-1"
-                      )}
+                      className={`lg:col-span-2 ${!isEven ? "lg:order-1" : ""} w-full max-w-md mx-auto lg:mx-0`}
                     >
                       <ScrollAnimate variant={isEven ? "fade-left" : "fade-right"}>
-                        <div className="relative aspect-[4/3] rounded-2xl overflow-hidden shadow-lg">
+                        <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-lg bg-gray-100">
                           <Image
                             src={serviceImage}
                             alt={service.title}
                             fill
-                            className="object-cover"
+                            sizes="(max-width: 1024px) 100vw, 42vw"
+                            className="object-cover object-center"
                           />
-                          {/* Subtle overlay */}
-                          <div className="absolute inset-0 bg-gradient-to-t from-advalue-900/20 to-transparent" />
                         </div>
                       </ScrollAnimate>
                     </div>
                   )}
                 </div>
 
-                {/* Separator */}
                 {index < ALL_SERVICES.length - 1 && (
-                  <div className="mt-16 md:mt-20 border-b border-gray-100" />
+                  <div className="mt-20 md:mt-28 border-b border-gray-200" />
                 )}
               </article>
             );

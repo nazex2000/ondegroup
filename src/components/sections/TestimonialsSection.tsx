@@ -1,25 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { Quote, ChevronLeft, ChevronRight, Star } from "lucide-react";
+import { Quote, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollAnimate } from "@/components/ui/scroll-animate";
 import { TESTIMONIALS, TESTIMONIALS_CONTENT } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-
-// Importar logos dos clientes
-import logo1 from "@/assets/images/logo1.png";
-import logo2 from "@/assets/images/logo2.png";
-import logo3 from "@/assets/images/logo3.png";
-import logo4 from "@/assets/images/logo4.png";
-
-const CLIENT_LOGOS = [
-  { id: 1, src: logo1, alt: "Cliente 1" },
-  { id: 2, src: logo2, alt: "Cliente 2" },
-  { id: 3, src: logo3, alt: "Cliente 3" },
-  { id: 4, src: logo4, alt: "Cliente 4" },
-];
 
 export function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -34,138 +20,108 @@ export function TestimonialsSection() {
     );
   };
 
+  const t = TESTIMONIALS[activeIndex];
+
   return (
-    <section className="py-20 md:py-28 bg-white">
+    <section className="py-24 md:py-32 bg-white">
       <div className="container mx-auto px-4">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="max-w-3xl mb-16 md:mb-20">
           <ScrollAnimate variant="fade-up">
-            <span className="inline-block text-sm font-semibold text-gold-600 uppercase tracking-wider mb-4">
-              Testemunhos
+            <span
+              className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-600"
+              style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+            >
+              {TESTIMONIALS_CONTENT.eyebrow}
             </span>
           </ScrollAnimate>
-          <ScrollAnimate variant="fade-up" delay={100}>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-advalue-800 mb-6">
+          <ScrollAnimate variant="fade-up" delay={80}>
+            <h2
+              className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mt-3 mb-4 tracking-tight"
+              style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+            >
               {TESTIMONIALS_CONTENT.title}
             </h2>
           </ScrollAnimate>
-          <ScrollAnimate variant="fade-up" delay={200}>
-            <p className="text-lg text-muted-foreground">
+          <ScrollAnimate variant="fade-up" delay={120}>
+            <p className="text-lg text-gray-600 leading-relaxed">
               {TESTIMONIALS_CONTENT.subtitle}
             </p>
           </ScrollAnimate>
         </div>
 
-        {/* Testimonials Carousel */}
-        <ScrollAnimate variant="zoom-in" delay={300}>
+        {/* Carousel */}
+        <ScrollAnimate variant="fade-up" delay={160}>
           <div className="max-w-4xl mx-auto">
-            <div className="relative">
-              {/* Quote Icon */}
-              <div className="absolute -top-6 left-1/2 -translate-x-1/2 w-12 h-12 bg-gradient-to-br from-gold-400 to-gold-500 rounded-full flex items-center justify-center shadow-lg">
-                <Quote className="w-6 h-6 text-white" />
+            <div className="relative rounded-2xl border border-gray-200/80 bg-gray-50/50 p-8 md:p-12 overflow-hidden">
+              {/* Quote mark - decorative */}
+              <div className="absolute top-6 right-6 md:top-8 md:right-8 text-indigo-500/10">
+                <Quote className="w-24 h-24 md:w-32 md:h-32" strokeWidth={1} />
               </div>
 
-              {/* Testimonial Card */}
-              <div className="bg-gradient-to-br from-advalue-50 to-gold-50/30 rounded-2xl p-8 md:p-12 pt-12">
-                {/* Stars */}
-                <div className="flex items-center justify-center gap-1 mb-6">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className="w-5 h-5 text-gold-400 fill-gold-400"
-                    />
-                  ))}
-                </div>
-
-                {/* Quote */}
-                <blockquote className="text-xl md:text-2xl text-advalue-700 text-center font-medium leading-relaxed mb-8">
-                  "{TESTIMONIALS[activeIndex].quote}"
+              <div className="relative">
+                <blockquote
+                  className="text-xl md:text-2xl text-gray-800 font-medium leading-relaxed mb-8 pr-4"
+                  style={{ fontFamily: "var(--font-space-grotesk), sans-serif" }}
+                >
+                  &ldquo;{t.quote}&rdquo;
                 </blockquote>
 
-                {/* Author */}
-                <div className="text-center">
-                  <div className="w-16 h-16 bg-gradient-to-br from-advalue-200 to-advalue-300 rounded-full mx-auto mb-4 flex items-center justify-center">
-                    <span className="text-xl font-bold text-advalue-700">
-                      {TESTIMONIALS[activeIndex].author.charAt(0)}
-                    </span>
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-full bg-indigo-600 flex items-center justify-center text-white font-bold text-lg shrink-0">
+                      {t.author.charAt(0)}
+                    </div>
+                    <div>
+                      <p className="font-semibold text-gray-900">{t.author}</p>
+                      <p className="text-sm text-gray-500">
+                        {t.role} · {t.company}
+                      </p>
+                    </div>
                   </div>
-                  <p className="font-heading font-semibold text-advalue-800">
-                    {TESTIMONIALS[activeIndex].author}
-                  </p>
-                  <p className="text-sm text-muted-foreground">
-                    {TESTIMONIALS[activeIndex].role} •{" "}
-                    {TESTIMONIALS[activeIndex].company}
-                  </p>
+
+                  {/* Nav */}
+                  <div className="flex items-center gap-3">
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={prevTestimonial}
+                      className="rounded-full border-gray-300 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-700 transition-colors"
+                      aria-label="Previous testimonial"
+                    >
+                      <ChevronLeft className="w-5 h-5" />
+                    </Button>
+                    <div className="flex items-center gap-2">
+                      {TESTIMONIALS.map((_, index) => (
+                        <button
+                          key={index}
+                          type="button"
+                          onClick={() => setActiveIndex(index)}
+                          className={cn(
+                            "h-2 rounded-full transition-all duration-300",
+                            index === activeIndex
+                              ? "w-8 bg-indigo-600"
+                              : "w-2 bg-gray-300 hover:bg-gray-400"
+                          )}
+                          aria-label={`Go to testimonial ${index + 1}`}
+                        />
+                      ))}
+                    </div>
+                    <Button
+                      variant="outline"
+                      size="icon"
+                      onClick={nextTestimonial}
+                      className="rounded-full border-gray-300 hover:border-indigo-400 hover:bg-indigo-50 hover:text-indigo-700 transition-colors"
+                      aria-label="Next testimonial"
+                    >
+                      <ChevronRight className="w-5 h-5" />
+                    </Button>
+                  </div>
                 </div>
-              </div>
-
-              {/* Navigation */}
-              <div className="flex items-center justify-center gap-4 mt-8">
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={prevTestimonial}
-                  className="rounded-full border-advalue-200 hover:border-advalue-400 hover:bg-advalue-50"
-                  aria-label="Testemunho anterior"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </Button>
-
-                {/* Dots */}
-                <div className="flex items-center gap-2">
-                  {TESTIMONIALS.map((_, index) => (
-                    <button
-                      key={index}
-                      type="button"
-                      onClick={() => setActiveIndex(index)}
-                      className={cn(
-                        "w-2.5 h-2.5 rounded-full transition-all",
-                        index === activeIndex
-                          ? "bg-gold-500 w-8"
-                          : "bg-advalue-200 hover:bg-advalue-300"
-                      )}
-                      aria-label={`Ir para testemunho ${index + 1}`}
-                    />
-                  ))}
-                </div>
-
-                <Button
-                  variant="outline"
-                  size="icon"
-                  onClick={nextTestimonial}
-                  className="rounded-full border-advalue-200 hover:border-advalue-400 hover:bg-advalue-50"
-                  aria-label="Próximo testemunho"
-                >
-                  <ChevronRight className="w-5 h-5" />
-                </Button>
               </div>
             </div>
           </div>
         </ScrollAnimate>
-
-        {/* Client Logos */}
-        <div className="mt-16 pt-16 border-t border-border">
-          <ScrollAnimate variant="fade-up">
-            <p className="text-center text-sm text-muted-foreground mb-8">
-              Clientes que confiam em nós
-            </p>
-          </ScrollAnimate>
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12 lg:gap-16">
-            {CLIENT_LOGOS.map((logo, index) => (
-              <ScrollAnimate key={logo.id} variant="fade-up" delay={index * 100}>
-                <div className="relative h-12 w-28 md:h-14 md:w-32 grayscale opacity-60 hover:grayscale-0 hover:opacity-100 transition-all duration-300">
-                  <Image
-                    src={logo.src}
-                    alt={logo.alt}
-                    fill
-                    className="object-contain"
-                    sizes="(max-width: 768px) 112px, 128px"
-                  />
-                </div>
-              </ScrollAnimate>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

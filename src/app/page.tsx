@@ -18,7 +18,6 @@ export default function HomePage() {
         <ServicesSection />
         <CTASection />
         <TestimonialsSection />
-        <ContactFormSection />
       </main>
       <Footer />
     </>

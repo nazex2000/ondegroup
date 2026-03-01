@@ -13,98 +13,139 @@ import type {
 // =====================================================
 
 /**
- * Informações gerais da empresa
+ * Informações gerais da empresa (Onde Group)
  */
 export const COMPANY = {
-  name: "Ad Value",
-  fullName: "Ad Value Comunicação Estratégica, Lda.",
-  tagline: "Das ideias aos resultados",
+  name: "Onde Group",
+  fullName: "Onde Group",
+  tagline: "Where innovation connects",
   description:
-    "Comunicação estratégica, criativa e orientada a impacto.",
+    "Intelligent software ecosystems built for growth.",
+} as const;
+
+/** Textos do Header (Onde Group) */
+export const HEADER = {
+  topBarTagline: "Intelligent Software Ecosystems",
+  ctaLabel: "Explore Our Solutions",
+  ctaHref: "/servicos",
 } as const;
 
 /**
  * Navegação principal
  */
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Início", href: "/" },
-  { label: "Sobre Nós", href: "/sobre" },
-  { label: "Serviços", href: "/servicos" },
-  { label: "Contactos", href: "/contactos" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about", dropdown: "about" },
+  { label: "Solutions", href: "/services", dropdown: "solutions" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /**
- * Textos da secção Hero
+ * Links do mega-menu About (secções da página)
+ */
+export const ABOUT_NAV_SECTIONS = [
+  { label: "Who We Are", href: "/about#who-we-are" },
+  { label: "Mission & Vision", href: "/about#mission-vision" },
+  { label: "How We Work", href: "/about#how-we-work" },
+  { label: "Our Team", href: "/about#team" },
+] as const;
+
+/**
+ * Textos da secção Hero (Onde Group)
  */
 export const HERO_CONTENT = {
-  title: "Das ideias aos resultados",
-  subtitle: "Comunicação estratégica, criativa e orientada a impacto.",
+  headlinePrefix: "We Are",
+  headlineSuffix: "the Future",
+  rotatingWords: ["Engineering", "Building", "Scaling", "Automating", "Transforming"],
+  subheadline:
+    "From enterprise platforms to custom software solutions, we architect systems that grow with you.",
   description:
-    "Planeamos, criamos e implementamos acções de comunicação e marketing institucional com rigor, sensibilidade ao contexto moçambicano e foco em resultados.",
-  ctaPrimary: "Agendar uma consulta",
-  ctaSecondary: "Saiba mais",
+    "Onde Group delivers intelligent software ecosystems built for growth.",
+  ctaPrimary: "Explore Our Solutions",
+  ctaSecondary: "Where we work",
 } as const;
 
 /**
- * Textos da secção Sobre Nós (teaser)
+ * Métricas animadas do Hero (Onde Group)
+ */
+export const HERO_METRICS = [
+  { label: "Projects Delivered", value: 50, suffix: "+" },
+  { label: "Industries Served", value: 12 },
+  { label: "Uptime", value: 99.9, suffix: "%" },
+] as const;
+
+/**
+ * Textos da secção About Teaser (Onde Group)
  */
 export const ABOUT_TEASER = {
-  title: "Sobre Nós",
-  text: "O sucesso dos nossos clientes é o maior valor do nosso trabalho. Somos uma equipa multidisciplinar de consultores especializados em comunicação estratégica.",
-  cta: "Conhecer a Ad Value",
+  eyebrow: "The way we build",
+  headline: "We don't ship features. We ship systems.",
+  subline: "Onde Group designs and builds software ecosystems that grow with you—from enterprise platforms and custom products to the infrastructure that runs them. Engineering with intent.",
+  cta: "See how we work",
+  stat: { value: "01", label: "Approach" },
 } as const;
 
 /**
- * Lista de serviços principais (6 serviços)
+ * Textos da secção Serviços (home) — Onde Group
+ */
+export const SERVICES_SECTION = {
+  eyebrow: "What we do",
+  title: "From idea to production.",
+  subtitle: "Custom platforms, scalable architecture, and the engineering to run them.",
+  cta: "View all solutions",
+} as const;
+
+/**
+ * Lista de serviços principais (6 serviços) — Onde Group
  */
 export const SERVICES: Service[] = [
   {
-    id: "comunicacao-institucional",
-    title: "Comunicação Institucional",
+    id: "enterprise-platforms",
+    title: "Enterprise Platforms",
     description:
-      "Planeamento e execução de estratégias de comunicação alinhadas aos objectivos organizacionais.",
-    icon: "Building2",
-    href: "/servicos#comunicacao-institucional",
+      "End-to-end platforms built for scale—from core systems to customer-facing products that grow with your business.",
+    icon: "Layers",
+    href: "/services#enterprise-platforms",
   },
   {
-    id: "marketing-institucional",
-    title: "Marketing Institucional",
+    id: "custom-software",
+    title: "Custom Software",
     description:
-      "Campanhas e acções para reforço de imagem, reputação e posicionamento.",
-    icon: "TrendingUp",
-    href: "/servicos#marketing-institucional",
+      "Tailored applications and product development. We ship clean, maintainable code and iterate with you.",
+    icon: "Code2",
+    href: "/services#custom-software",
   },
   {
-    id: "assessoria-imprensa",
-    title: "Assessoria de Imprensa",
+    id: "cloud-infrastructure",
+    title: "Cloud & Infrastructure",
     description:
-      "Gestão estratégica da informação noticiável e relacionamento com os media.",
-    icon: "Newspaper",
-    href: "/servicos#assessoria-imprensa",
+      "Design, migration, and operation of cloud-native systems. Reliability and performance by default.",
+    icon: "Cloud",
+    href: "/services#cloud-infrastructure",
   },
   {
-    id: "producao-conteudos",
-    title: "Produção de Conteúdos",
+    id: "api-integrations",
+    title: "API & Integrations",
     description:
-      "Conteúdos informativos e promocionais para imprensa, plataformas digitais e redes sociais.",
-    icon: "FileText",
-    href: "/servicos#producao-conteudos",
+      "Connect your systems and data. APIs, event-driven architecture, and integrations that stay stable at scale.",
+    icon: "Database",
+    href: "/services#api-integrations",
   },
   {
-    id: "gestao-crise",
-    title: "Gestão de Crise",
+    id: "security-compliance",
+    title: "Security & Compliance",
     description:
-      "Prevenção e gestão de situações críticas com impacto reputacional.",
+      "Secure by design. We help you meet compliance requirements and harden systems without slowing delivery.",
     icon: "Shield",
-    href: "/servicos#gestao-crise",
+    href: "/services#security-compliance",
   },
   {
-    id: "marketing-digital",
-    title: "Marketing Digital",
+    id: "performance-optimization",
+    title: "Performance & Optimization",
     description:
-      "Estruturação e gestão de plataformas digitais e presença online.",
-    icon: "Globe",
-    href: "/servicos#marketing-digital",
+      "Make it fast and efficient. Audits, refactoring, and optimization so your software performs under load.",
+    icon: "Zap",
+    href: "/services#performance-optimization",
   },
 ];
 
@@ -116,9 +157,9 @@ export const SERVICES: Service[] = [
  * Hero da página Serviços
  */
 export const SERVICES_HERO = {
-  title: "Serviços de comunicação estratégica orientados a resultados",
+  title: "Solutions that scale.",
   subtitle:
-    "Soluções integradas de comunicação, marketing institucional e gestão de reputação, ajustadas ao contexto e às necessidades de cada organização.",
+    "From enterprise platforms and custom software to cloud, APIs, and performance—we build systems that grow with you.",
 } as const;
 
 /**
@@ -127,102 +168,102 @@ export const SERVICES_HERO = {
 export const SERVICES_INTRO = {
   text: [
     "Cada organização enfrenta desafios específicos de comunicação, reputação e posicionamento.",
-    "Na Ad Value, desenvolvemos soluções à medida, combinando estratégia, criatividade e execução rigorosa, com acompanhamento permanente e foco em resultados mensuráveis.",
+    "At Onde Group, we build solutions that scale—combining strategy, execution, and ongoing partnership with a focus on measurable results.",
   ],
 } as const;
 
 /**
- * Lista completa de serviços (6 serviços)
+ * Lista completa de serviços (6 serviços) — Onde Group
  */
 export const ALL_SERVICES: ServiceDetailed[] = [
   {
-    id: "comunicacao-institucional",
-    title: "Comunicação Institucional",
+    id: "enterprise-platforms",
+    title: "Enterprise Platforms",
     shortDescription:
-      "Planeamento e execução de estratégias de comunicação alinhadas aos objectivos organizacionais.",
+      "End-to-end platforms built for scale—from core systems to customer-facing products that grow with your business.",
     fullDescription:
-      "Planeamento meticuloso, criatividade e inovação para comunicar de forma eficaz, no momento certo e ao público adequado. Encaramos a comunicação como uma ferramenta de gestão orientada a resultados.",
-    icon: "Building2",
+      "We design and build platforms that handle real load and real complexity. Architecture reviews, greenfield builds, and modernisation of legacy systems—with clear documentation and handover.",
+    icon: "Layers",
     includes: [
-      "Estratégia de marca",
-      "Identidade visual",
-      "Planos de comunicação",
-      "Suportes institucionais",
+      "Platform architecture",
+      "Core systems & APIs",
+      "Admin & operator tools",
+      "Documentation & runbooks",
     ],
   },
   {
-    id: "marketing-institucional",
-    title: "Marketing Institucional",
+    id: "custom-software",
+    title: "Custom Software",
     shortDescription:
-      "Campanhas e acções para reforço de imagem, reputação e posicionamento.",
+      "Tailored applications and product development. We ship clean, maintainable code and iterate with you.",
     fullDescription:
-      "Desenvolvimento e implementação de campanhas e acções estratégicas para fortalecer a imagem institucional, consolidar a reputação e optimizar o posicionamento no mercado.",
-    icon: "TrendingUp",
+      "From MVPs to full product builds, we work in short cycles with clear deliverables. Code reviews, tests, and CI/CD from day one so you can own and extend what we build.",
+    icon: "Code2",
     includes: [
-      "Campanhas institucionais",
-      "Gestão de marca",
-      "Posicionamento estratégico",
-      "Acções de notoriedade",
+      "Web & mobile applications",
+      "Product development",
+      "Technical discovery",
+      "Ongoing iteration",
     ],
   },
   {
-    id: "assessoria-imprensa",
-    title: "Assessoria de Imprensa",
+    id: "cloud-infrastructure",
+    title: "Cloud & Infrastructure",
     shortDescription:
-      "Gestão estratégica da informação noticiável e relacionamento com os media.",
+      "Design, migration, and operation of cloud-native systems. Reliability and performance by default.",
     fullDescription:
-      "Gestão profissional do relacionamento com os órgãos de comunicação social, incluindo produção de conteúdos noticiáveis, organização de eventos de imprensa e monitoria mediática.",
-    icon: "Newspaper",
+      "Whether you're moving to the cloud or optimising what you have, we focus on security, cost, and operability. Infrastructure as code, monitoring, and incident response that scales.",
+    icon: "Cloud",
     includes: [
-      "Comunicados de imprensa",
-      "Media training",
-      "Clipping e análise",
-      "Conferências de imprensa",
+      "Cloud migration",
+      "Kubernetes & containers",
+      "CI/CD pipelines",
+      "Monitoring & alerting",
     ],
   },
   {
-    id: "producao-conteudos",
-    title: "Produção de Conteúdos",
+    id: "api-integrations",
+    title: "API & Integrations",
     shortDescription:
-      "Conteúdos informativos e promocionais para imprensa, plataformas digitais e redes sociais.",
+      "Connect your systems and data. APIs, event-driven architecture, and integrations that stay stable at scale.",
     fullDescription:
-      "Criação de conteúdos escritos e multimédia de alta qualidade, adaptados a diferentes canais e públicos, sempre alinhados à estratégia de comunicação.",
-    icon: "FileText",
+      "We design APIs that are consistent, versioned, and documented. Event-driven systems, third-party integrations, and data pipelines that don't become technical debt.",
+    icon: "Database",
     includes: [
-      "Copywriting institucional",
-      "Conteúdos para redes sociais",
-      "Artigos e reportagens",
-      "Newsletters e publicações",
+      "API design & implementation",
+      "Event-driven systems",
+      "Third-party integrations",
+      "Data pipelines",
     ],
   },
   {
-    id: "gestao-crise",
-    title: "Gestão de Crise",
+    id: "security-compliance",
+    title: "Security & Compliance",
     shortDescription:
-      "Prevenção e gestão de situações críticas com impacto reputacional.",
+      "Secure by design. We help you meet compliance requirements and harden systems without slowing delivery.",
     fullDescription:
-      "Preparação, prevenção e gestão de crises de comunicação e reputação, com protocolos de resposta rápida e estratégias de recuperação de imagem.",
+      "Security reviews, penetration testing, and compliance readiness (e.g. data protection, industry standards). We build security into the process, not as an afterthought.",
     icon: "Shield",
     includes: [
-      "Planos de contingência",
-      "Protocolos de resposta",
-      "Comunicação de crise",
-      "Recuperação reputacional",
+      "Security assessments",
+      "Compliance readiness",
+      "Secure development practices",
+      "Incident response",
     ],
   },
   {
-    id: "marketing-digital",
-    title: "Marketing Digital",
+    id: "performance-optimization",
+    title: "Performance & Optimization",
     shortDescription:
-      "Estruturação e gestão de plataformas digitais e presença online.",
+      "Make it fast and efficient. Audits, refactoring, and optimization so your software performs under load.",
     fullDescription:
-      "Desenvolvimento e gestão da presença digital, incluindo websites, redes sociais e campanhas online, com foco em resultados e optimização contínua.",
-    icon: "Globe",
+      "We identify bottlenecks, improve query and API performance, and refactor critical paths. Load testing and capacity planning so you know where you stand before it matters.",
+    icon: "Zap",
     includes: [
-      "Gestão de redes sociais",
-      "SEO e SEM",
-      "Campanhas digitais",
-      "Análise de métricas",
+      "Performance audits",
+      "Database & query optimization",
+      "Caching strategies",
+      "Load testing",
     ],
   },
 ];
@@ -231,56 +272,59 @@ export const ALL_SERVICES: ServiceDetailed[] = [
  * CTA da página Serviços
  */
 export const SERVICES_CTA = {
-  title: "Precisa de uma solução de comunicação?",
-  text: "Precisa de uma solução de comunicação ajustada ao seu contexto?",
-  button: "Agendar uma consulta",
+  title: "Ready to build?",
+  text: "From discovery to production—tell us your goals and we'll help you get there. No pitch deck, just a conversation.",
+  button: "Get in touch",
+  href: "/contact",
 } as const;
 
 /**
- * Textos da secção CTA
+ * Textos da secção CTA (Onde Group)
  */
 export const CTA_CONTENT = {
-  title: "Agendar uma consulta",
-  text: "Precisa de orientação ou quer conhecer melhor os nossos serviços? Agende uma consulta connosco.",
-  button: "Agendar agora",
+  title: "Let's build something.",
+  text: "From concept to production—tell us your goals and we'll help you get there. No pitch deck, just a conversation.",
+  button: "Get in touch",
+  href: "/contact",
 } as const;
 
 /**
- * Textos da secção de testemunhos
+ * Textos da secção de testemunhos (Onde Group)
  */
 export const TESTIMONIALS_CONTENT = {
-  title: "Clientes e Depoimentos",
+  eyebrow: "What people say",
+  title: "Trusted by product and engineering teams.",
   subtitle:
-    "Trabalhamos com marcas e instituições que valorizam estratégia, rigor e resultados.",
+    "We partner with organisations that care about quality, scale, and delivery.",
 } as const;
 
 /**
- * Testemunhos de clientes (placeholder - devem ser validados)
+ * Testemunhos (Onde Group — placeholders)
  */
 export const TESTIMONIALS: Testimonial[] = [
   {
     id: "1",
     quote:
-      "A Ad Value demonstrou um profissionalismo exemplar na gestão da nossa comunicação institucional. Os resultados superaram as expectativas.",
-    author: "João Silva",
-    role: "Director de Comunicação",
-    company: "Empresa ABC",
+      "Onde Group delivered a platform that actually scales. Clean architecture, clear communication, and they stayed until we were confident in production.",
+    author: "Sarah Chen",
+    role: "VP Engineering",
+    company: "TechScale",
   },
   {
     id: "2",
     quote:
-      "Uma equipa comprometida e criativa que entende verdadeiramente o contexto moçambicano. Recomendo vivamente.",
-    author: "Maria Santos",
-    role: "Gestora de Marketing",
-    company: "Organização XYZ",
+      "We needed a partner who could move fast without cutting corners. They understood our stack, our constraints, and shipped on time.",
+    author: "Marcus Okonkwo",
+    role: "CTO",
+    company: "Flow Finance",
   },
   {
     id: "3",
     quote:
-      "Parceria de confiança há vários anos. A Ad Value é sinónimo de qualidade e resultados mensuráveis.",
-    author: "Pedro Machava",
-    role: "CEO",
-    company: "Grupo Delta",
+      "From discovery to deployment, the team was professional and technical. Our internal team learned a lot working alongside them.",
+    author: "Elena Vasquez",
+    role: "Head of Product",
+    company: "DataFirst",
   },
 ];
 
@@ -309,9 +353,32 @@ export const CONTACT_INFO: ContactInfo = {
   city: "Maputo",
   country: "Moçambique",
   phone: "+258 87 882 0595",
-  email: "contacto@advalue.co.mz",
+  email: "contact@ondegroup.com",
   hours: "Segunda a Sexta, 08:00–17:30",
 };
+
+/** Centro do mapa (Maputo) — [lng, lat] para Mapbox */
+export const MAP_CENTER: [number, number] = [32.601296, -25.948438];
+
+/** Página Contact — Onde Group */
+export const CONTACT_PAGE = {
+  heroTitle: "Get in touch",
+  heroSubtitle: "Tell us your goals. We'll help you get there—no pitch deck, just a conversation.",
+  formTitle: "Send a message",
+  formSubtitle: "We usually reply within 24 hours.",
+  infoTitle: "Contact info",
+  mapTitle: "Find us",
+  fields: {
+    name: "Name",
+    email: "Email",
+    phone: "Phone",
+    message: "Message",
+  },
+  submit: "Send message",
+  submitting: "Sending...",
+  success: "Thanks. We'll get back to you soon.",
+  error: "Something went wrong. Please try again.",
+} as const;
 
 /**
  * Valores da empresa
@@ -330,34 +397,34 @@ export const COMPANY_VALUES: CompanyValue[] = [
  */
 export const WORK_PROCESS: WorkProcess[] = [
   {
-    id: "diagnostico",
+    id: "discover",
     step: 1,
-    title: "Diagnóstico",
-    description: "Análise do contexto, necessidades e desafios específicos.",
+    title: "Discover",
+    description: "Understand your context, constraints, and goals. We align on scope, architecture, and success criteria before writing code.",
   },
   {
-    id: "estrategia",
+    id: "design",
     step: 2,
-    title: "Estratégia",
-    description: "Definição de objectivos, mensagens e abordagens.",
+    title: "Design",
+    description: "System design, APIs, and technical approach. We document decisions and get your team on the same page.",
   },
   {
-    id: "criacao",
+    id: "build",
     step: 3,
-    title: "Criação e Produção",
-    description: "Desenvolvimento de conteúdos e soluções alinhadas à estratégia.",
+    title: "Build",
+    description: "Iterative development with clear milestones. Code reviews, tests, and documentation as we go.",
   },
   {
-    id: "implementacao",
+    id: "deploy",
     step: 4,
-    title: "Implementação",
-    description: "Execução rigorosa e acompanhamento próximo.",
+    title: "Deploy & Operate",
+    description: "Safe rollout, monitoring, and support. We ensure production is stable and you're confident to own it.",
   },
   {
-    id: "monitoria",
+    id: "iterate",
     step: 5,
-    title: "Monitoria e Optimização",
-    description: "Avaliação de resultados e ajustes contínuos.",
+    title: "Iterate",
+    description: "Continuous improvement based on real usage. We leave your systems and processes in better shape.",
   },
 ];
 
@@ -369,19 +436,25 @@ export const WORK_PROCESS: WorkProcess[] = [
  * Conteúdo do Hero da página Sobre Nós
  */
 export const ABOUT_HERO = {
-  title: "Comunicação estratégica com rigor e propósito",
+  title: "We build systems. We ship.",
   subtitle:
-    "Consultoria especializada em comunicação institucional, imagem e marketing estratégico.",
+    "Engineering-led teams, clear process, and a focus on what runs in production—not just what looks good in a deck.",
 } as const;
 
 /**
  * Secção Quem Somos
  */
 export const WHO_WE_ARE = {
-  title: "Quem Somos",
+  title: "Who we are",
+  headline: "Engineering-first teams. Delivery-focused.",
   paragraphs: [
-    "A Ad Value Comunicação Estratégica, Lda. é uma empresa especializada em comunicação estratégica, dedicada à concepção e implementação de estratégias de comunicação, imagem e marketing institucional.",
-    "Somos uma amálgama de consultores com larga experiência e sensibilidade à realidade moçambicana, capazes de desenvolver soluções realistas, objectivas, personalizadas, eficazes e sustentáveis.",
+    "Onde Group is a team of engineers, designers, and product people who build software that scales. We work with organisations that care about architecture, quality, and what actually runs in production.",
+    "We don't do body-shop outsourcing. We embed, we own outcomes, and we leave your codebase and processes in better shape than we found them.",
+  ],
+  stats: [
+    { value: "99.9%", label: "Uptime" },
+    { value: "100%", label: "On-time delivery" },
+    { value: "24/7", label: "Support" },
   ],
 } as const;
 
@@ -389,21 +462,22 @@ export const WHO_WE_ARE = {
  * Missão, Visão e Valores
  */
 export const MISSION_VISION_VALUES = {
+  eyebrow: "What we stand for",
   mission: {
-    title: "Missão",
-    text: "Conceber e implementar estratégias de comunicação e imagem que acrescentem valor às organizações e produzam resultados mensuráveis.",
+    title: "Mission",
+    text: "Build software that scales and lasts. We help organisations ship reliable systems, from platform design to production—without the usual shortcuts.",
   },
   vision: {
-    title: "Visão",
-    text: "Ser uma referência nacional em comunicação estratégica e marketing institucional, reconhecida pela criatividade, rigor e impacto.",
+    title: "Vision",
+    text: "To be the partner engineering and product teams choose when they need to move fast without breaking things. Known for delivery, quality, and clear communication.",
   },
   values: {
-    title: "Valores",
+    title: "Values",
     items: [
-      "Profissionalismo e brio",
-      "Rigor estratégico",
-      "Criatividade com propósito",
-      "Parceria e acompanhamento",
+      "Engineering rigor over quick fixes",
+      "Own outcomes, not just tasks",
+      "Clear communication and documentation",
+      "Security and performance by default",
     ],
   },
 } as const;
@@ -412,8 +486,9 @@ export const MISSION_VISION_VALUES = {
  * Secção Como Trabalhamos
  */
 export const HOW_WE_WORK = {
-  title: "Como Trabalhamos",
-  subtitle: "Um processo estruturado para resultados consistentes.",
+  eyebrow: "How we work",
+  title: "From discovery to production.",
+  subtitle: "A clear process so you always know where we are and what comes next.",
 } as const;
 
 /**
@@ -427,40 +502,26 @@ export interface TeamMember {
 }
 
 export const TEAM_MEMBERS: TeamMember[] = [
-  {
-    id: "1",
-    name: "Nome do Membro",
-    role: "Director Executivo",
-  },
-  {
-    id: "2",
-    name: "Nome do Membro",
-    role: "Directora de Estratégia",
-  },
-  {
-    id: "3",
-    name: "Nome do Membro",
-    role: "Gestor de Projectos",
-  },
-  {
-    id: "4",
-    name: "Nome do Membro",
-    role: "Consultor de Comunicação",
-  },
+  { id: "1", name: "Adérito Lipangue", role: "CEO", image: "al" },
+  { id: "2", name: "Shamir Hassane", role: "COO", image: "sh" },
+  { id: "3", name: "Nazário Zandamela", role: "CTO", image: "nz" },
+  { id: "4", name: "Irchades Facuze", role: "CMO", image: "if" },
 ];
 
 export const TEAM_SECTION = {
-  title: "A Nossa Equipa",
-  subtitle: "Profissionais dedicados à excelência em comunicação.",
+  eyebrow: "The team",
+  title: "Leadership",
+  subtitle: "The people behind Onde Group—focused on delivery, quality, and long-term partnerships.",
 } as const;
 
 /**
  * CTA da página Sobre Nós
  */
 export const ABOUT_CTA = {
-  title: "Quer trabalhar connosco?",
-  text: "Quer trabalhar connosco ou conhecer melhor a nossa abordagem?",
-  button: "Agendar uma consulta",
+  title: "Ready to build?",
+  text: "Tell us what you're working on. We'll get back with a clear view of how we can help—no fluff.",
+  button: "Get in touch",
+  href: "/contact",
 } as const;
 
 /**
@@ -468,12 +529,147 @@ export const ABOUT_CTA = {
  */
 export const FOOTER_CONTENT = {
   description:
-    "Comunicação estratégica, criativa e orientada a impacto. Das ideias aos resultados.",
-  copyright: `© ${new Date().getFullYear()} Ad Value Comunicação Estratégica, Lda. Todos os direitos reservados.`,
+    "Intelligent software ecosystems built for growth. From enterprise platforms to custom products.",
+  copyright: `© ${new Date().getFullYear()} Onde Group. All rights reserved.`,
+  navTitle: "Navigation",
+  servicesTitle: "Solutions",
+  contactTitle: "Contact",
   links: {
-    privacy: "Política de Privacidade",
-    terms: "Termos de Utilização",
+    privacy: "Privacy",
+    terms: "Terms",
     cookies: "Cookies",
   },
+} as const;
+
+/** Estrutura de secção para páginas legais */
+export type LegalSection = { heading: string; content: string[] };
+
+/** Privacy Policy — Onde Group */
+export const LEGAL_PRIVACY = {
+  title: "Privacy Policy",
+  subtitle: "How we collect, use, and protect your personal data.",
+  lastUpdated: "January 2025",
+  sections: [
+    {
+      heading: "Who we are",
+      content: [
+        "Onde Group (“we”, “us”) operates this website and is responsible for the processing of your personal data in connection with it. Our contact details are available on the Contact page.",
+      ],
+    },
+    {
+      heading: "Data we collect",
+      content: [
+        "We may collect information you provide when you contact us (name, email, phone, message content), technical data (IP address, browser type, device information), and usage data (pages visited, time spent) to improve our services.",
+      ],
+    },
+    {
+      heading: "How we use your data",
+      content: [
+        "We use your data to respond to your enquiries, improve our website and services, send relevant updates if you have agreed to them, and comply with legal obligations. We do not sell your personal data to third parties.",
+      ],
+    },
+    {
+      heading: "Legal basis and retention",
+      content: [
+        "We process your data on the basis of your consent, our legitimate interests (e.g. improving our services), or to perform a contract. We retain data only for as long as necessary for these purposes or as required by law.",
+      ],
+    },
+    {
+      heading: "Your rights",
+      content: [
+        "Depending on applicable law, you may have the right to access, rectify, erase, restrict processing, object, or port your data. You may also withdraw consent or lodge a complaint with a supervisory authority. To exercise these rights, contact us using the details on the Contact page.",
+      ],
+    },
+    {
+      heading: "Changes",
+      content: [
+        "We may update this policy from time to time. The “Last updated” date at the top will be revised. We encourage you to review this page periodically.",
+      ],
+    },
+  ] as LegalSection[],
+} as const;
+
+/** Terms of Use — Onde Group */
+export const LEGAL_TERMS = {
+  title: "Terms of Use",
+  subtitle: "Terms governing your use of our website and services.",
+  lastUpdated: "January 2025",
+  sections: [
+    {
+      heading: "Acceptance",
+      content: [
+        "By accessing or using this website, you agree to these Terms of Use. If you do not agree, please do not use the site.",
+      ],
+    },
+    {
+      heading: "Use of the website",
+      content: [
+        "You may use this website for lawful purposes only. You must not use it in any way that could damage, disable, or impair the site or interfere with others’ use. You must not attempt to gain unauthorised access to any systems or data.",
+      ],
+    },
+    {
+      heading: "Intellectual property",
+      content: [
+        "Content on this site (text, graphics, logos, software) is owned by Onde Group or its licensors and is protected by intellectual property laws. You may not copy, modify, or distribute it without our prior written consent.",
+      ],
+    },
+    {
+      heading: "Disclaimer",
+      content: [
+        "The information on this website is provided for general purposes only. We do not guarantee that it is complete, accurate, or up to date. Professional advice should be sought where appropriate.",
+      ],
+    },
+    {
+      heading: "Limitation of liability",
+      content: [
+        "To the fullest extent permitted by law, Onde Group shall not be liable for any indirect, incidental, or consequential damages arising from your use of this website or any content on it.",
+      ],
+    },
+    {
+      heading: "Changes and governing law",
+      content: [
+        "We may change these terms at any time. Continued use of the site after changes constitutes acceptance. These terms are governed by the laws of Mozambique, unless otherwise stated.",
+      ],
+    },
+  ] as LegalSection[],
+} as const;
+
+/** Cookie Policy — Onde Group */
+export const LEGAL_COOKIES = {
+  title: "Cookie Policy",
+  subtitle: "How we use cookies and similar technologies on this website.",
+  lastUpdated: "January 2025",
+  sections: [
+    {
+      heading: "What are cookies",
+      content: [
+        "Cookies are small text files stored on your device when you visit a website. They help the site remember your preferences, improve performance, and understand how the site is used.",
+      ],
+    },
+    {
+      heading: "Cookies we use",
+      content: [
+        "We may use strictly necessary cookies (required for the site to function), performance and analytics cookies (to understand usage and improve the site), and functional cookies (to remember choices you make).",
+      ],
+    },
+    {
+      heading: "Third-party cookies",
+      content: [
+        "Some cookies may be set by third-party services we use (e.g. maps, analytics). These are subject to the respective providers’ privacy and cookie policies.",
+      ],
+    },
+    {
+      heading: "Managing cookies",
+      content: [
+        "You can control or delete cookies via your browser settings. Disabling certain cookies may affect how the website works. For more information, see your browser’s help or the relevant third-party policies.",
+      ],
+    },
+    {
+      heading: "Updates",
+      content: [
+        "We may update this cookie policy from time to time. The “Last updated” date will be revised. We recommend checking this page periodically.",
+      ],
+    },
+  ] as LegalSection[],
 } as const;
 
